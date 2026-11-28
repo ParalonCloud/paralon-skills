@@ -62,7 +62,7 @@ When nothing free fits, say so and offer the closest option (a smaller precision
 
 - Keys: an SSH rental installs every public key saved on the account (`list_ssh_keys`). A key added after the rental started is not on it.
 - To run commands yourself, make a key for the session and save its public half: `ssh-keygen -t ed25519 -N '' -f ~/.ssh/paralon_ed25519`, then `add_ssh_key` with the line of `~/.ssh/paralon_ed25519.pub`. Never send a private key.
-- Connecting needs `cloudflared` on the computer that holds the private key (macOS `brew install cloudflared`, Windows `winget install --id Cloudflare.cloudflared`, Linux: the release binary from github.com/cloudflare/cloudflared). Then run `connection.ssh_command`, adding `-i ~/.ssh/paralon_ed25519` when the key is not a default one, and `-o StrictHostKeyChecking=accept-new` for a non-interactive first connection.
+- Connecting needs `cloudflared` on the computer that holds the private key (macOS `brew install cloudflared`, Windows `winget install --id Cloudflare.cloudflared`, Linux: Cloudflare's package for the distribution, see developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads). Then run `connection.ssh_command`, adding `-i ~/.ssh/paralon_ed25519` when the key is not a default one, and `-o StrictHostKeyChecking=accept-new` for a non-interactive first connection.
 - One-off commands: `ssh … root@<host> 'nvidia-smi'`. Files: `scp` and `rsync -e 'ssh -o ProxyCommand="cloudflared access ssh --hostname %h"'`.
 - `409 ssh_not_available`: the node cannot take SSH; pick one with `ssh: true`. `400 no_ssh_key`: save a key first.
 
