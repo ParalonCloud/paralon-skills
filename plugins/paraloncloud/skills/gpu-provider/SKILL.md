@@ -1,6 +1,6 @@
 ---
 name: gpu-provider
-description: Manage the GPU machines a provider rents out on ParalonCloud: check each node's state and health (online, rented, GPU load and temperature), add a node and get its install command, take a node off the market and back, set prices against the market, keep a node private for chosen renters, take back a spot node, and report earnings. Use when the user provides GPUs on ParalonCloud and asks about their nodes, machines, rigs, prices, availability, temperatures, or earnings.
+description: "Manage the GPU machines a provider rents out on ParalonCloud: check each node's state and health (online, rented, GPU load and temperature), add a node and get its install command, take a node off the market and back, set prices against the market, keep a node private for chosen renters, take back a spot node, and report earnings. Use when the user provides GPUs on ParalonCloud and asks about their nodes, machines, rigs, prices, availability, temperatures, or earnings."
 ---
 
 # Run your GPU nodes on ParalonCloud

@@ -1,13 +1,10 @@
 {
   "mcpServers": {
     "paraloncloud": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@paraloncloud/mcp@1.6.2"
-      ],
-      "env": {
-        "PARALON_API_KEY": "${user_config.PARALON_API_KEY}"
+      "type": "http",
+      "url": "https://paraloncloud.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.PARALON_API_KEY}"
       }
     }
   }

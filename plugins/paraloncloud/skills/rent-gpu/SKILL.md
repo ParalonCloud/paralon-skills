@@ -1,6 +1,6 @@
 ---
 name: rent-gpu
-description: Rent a cloud GPU on ParalonCloud by the minute and use it through JupyterLab or SSH, or with an app such as ComfyUI, Open WebUI (with Ollama) or Unsloth Studio installed and ready to open: pick a GPU that fits the job, confirm the cost, start it, hand over the link or run commands on it over SSH, and stop it when done. Use when the user wants to rent, start or stop a GPU or GPU server, run something that needs a GPU (training, fine-tuning, running a model, image or video generation, rendering, CUDA work, data processing), or asks what GPU they need and what it would cost.
+description: "Rent a cloud GPU on ParalonCloud by the minute and use it through JupyterLab or SSH, or with an app such as ComfyUI, Open WebUI (with Ollama) or Unsloth Studio installed and ready to open: pick a GPU that fits the job, confirm the cost, start it, hand over the link or run commands on it over SSH, and stop it when done. Use when the user wants to rent, start or stop a GPU or GPU server, run something that needs a GPU (training, fine-tuning, running a model, image or video generation, rendering, CUDA work, data processing), or asks what GPU they need and what it would cost."
 ---
 
 # Rent a GPU on ParalonCloud
