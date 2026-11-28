@@ -36,6 +36,8 @@ Each entry has `id` (the `model` value to send), `type` (`chat`, `embedding`, `c
 
 ## Code
 
+`YOUR_API_KEY` in the examples below is a placeholder. In code you write for the user, never put the key in the file: read it from the `PARALON_API_KEY` environment variable (or the project's secret store), and tell the user to set it.
+
 Python, OpenAI SDK:
 
 ```python
