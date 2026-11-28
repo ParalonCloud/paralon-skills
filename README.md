@@ -39,6 +39,16 @@ The skills' code examples (curl, the OpenAI and Anthropic SDKs) show `YOUR_API_K
 
 The skills tell the agent to confirm before anything that costs money or changes a node: starting a rental, a price, availability, adding a node, reclaiming a spot node. Rentals bill per minute until stopped; the agent offers an auto-stop and stops rentals it started when the work is done. Payouts are never reachable from the API.
 
+## What data goes where
+
+Everything goes to ParalonCloud and nowhere else:
+
+- **`https://paraloncloud.com/mcp`**, the MCP server this plugin connects: the tool calls, with your API key in the `Authorization` header. It keeps no session and no key, and passes each call to the ParalonCloud API.
+- **`https://paraloncloud.com/api/v1`**, the Rental and Provider API: the `rent-gpu` and `gpu-provider` skills can call it directly with curl when the MCP server is not connected (their `reference.md`).
+- **`https://paraloncloud.com/v1`**, the inference API: the `llm-inference` skill writes code that calls it with your prompts.
+
+What ParalonCloud keeps: your account's rentals, nodes, SSH public keys and the email addresses on a private node's access list, for as long as the account has them (rentals stay for billing). Prompts and outputs sent to the inference API are not stored. Server logs are kept 14 days. Details: [paraloncloud.com/privacy](https://paraloncloud.com/privacy).
+
 ## Other clients
 
 The MCP server works in any MCP client (Claude Desktop, Cursor, ...): see [paralon-mcp](https://github.com/ParalonCloud/paralon-mcp). The skills are plain `SKILL.md` folders under `plugins/paraloncloud/skills/` and can be used wherever Agent Skills are supported.
