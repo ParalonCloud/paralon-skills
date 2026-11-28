@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@paraloncloud/mcp@1.6.1"
+        "@paraloncloud/mcp@1.6.2"
       ],
       "env": {
         "PARALON_API_KEY": "${user_config.PARALON_API_KEY}"
