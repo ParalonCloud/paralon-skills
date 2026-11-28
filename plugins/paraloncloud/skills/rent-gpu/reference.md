@@ -26,7 +26,7 @@ curl https://paraloncloud.com/api/v1/rentals -H "Authorization: Bearer YOUR_API_
 # SSH: save a public key first (every saved key is installed on an SSH rental), then rent with "type": "ssh"
 curl -X POST https://paraloncloud.com/api/v1/ssh-keys \
   -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
-  -d "{\"public_key\": \"$(cat ~/.ssh/id_ed25519.pub)\", \"name\": \"laptop\"}"
+  -d '{"public_key": "ssh-ed25519 AAAAC3Nz...YOUR_PUBLIC_KEY you@laptop", "name": "laptop"}'
 curl https://paraloncloud.com/api/v1/ssh-keys -H "Authorization: Bearer YOUR_API_KEY"
 
 # Apps a rental can start with (ComfyUI, Open WebUI with Ollama, Unsloth Studio), then rent a node whose /gpus "templates" has it
