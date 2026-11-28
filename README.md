@@ -25,7 +25,7 @@ When you enable the plugin, Claude Code asks for your ParalonCloud API key and k
 
 Use a key only for the agent, with only the permissions it needs. Tools that spend credits (starting a rental) take a price ceiling and ask Claude to confirm with you first; stopping a rental stops billing.
 
-The skills' own examples (curl, the OpenAI SDK) read the key from `PARALON_API_KEY` in your shell, for code you run yourself.
+The skills' code examples (curl, the OpenAI and Anthropic SDKs) show `YOUR_API_KEY` where your key goes; in your own code, read it from an environment variable or a secret store rather than writing it in the file.
 
 ## Try it
 

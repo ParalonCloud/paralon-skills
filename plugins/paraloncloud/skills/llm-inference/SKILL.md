@@ -39,10 +39,9 @@ Each entry has `id` (the `model` value to send), `type` (`chat`, `embedding`, `c
 Python, OpenAI SDK:
 
 ```python
-import os
 from openai import OpenAI
 
-client = OpenAI(api_key=os.environ["PARALON_API_KEY"], base_url="https://paraloncloud.com/v1")
+client = OpenAI(api_key="YOUR_API_KEY", base_url="https://paraloncloud.com/v1")
 chat_models = [m.id for m in client.models.list().data if getattr(m, "type", "chat") == "chat"]
 reply = client.chat.completions.create(
     model=chat_models[0],  # or pick by size and max_context
@@ -55,7 +54,7 @@ Node.js, OpenAI SDK:
 
 ```js
 import OpenAI from "openai";
-const client = new OpenAI({ apiKey: process.env.PARALON_API_KEY, baseURL: "https://paraloncloud.com/v1" });
+const client = new OpenAI({ apiKey: "YOUR_API_KEY", baseURL: "https://paraloncloud.com/v1" });
 const r = await client.chat.completions.create({ model: "<id from /v1/models>", messages: [{ role: "user", content: "Hello" }] });
 console.log(r.choices[0].message.content);
 ```
