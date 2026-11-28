@@ -1,6 +1,6 @@
 {
   "name": "paraloncloud",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Rent GPUs by the minute, run the GPU nodes you provide, and call open models on ParalonCloud: three skills and the ParalonCloud MCP server.",
   "author": {
     "name": "ParalonCloud",
@@ -22,7 +22,7 @@
     "PARALON_API_KEY": {
       "type": "string",
       "title": "ParalonCloud API key",
-      "description": "A prlc_ key from paraloncloud.com/console (API keys), with the permissions you want Claude to use: GPU rentals, nodes, inference.",
+      "description": "A prlc_ key from paraloncloud.com/console (API keys), with the permissions you want Claude to use: GPU rentals, nodes, inference. Sent only to paraloncloud.com.",
       "sensitive": true,
       "required": true
     }

@@ -1,43 +1,43 @@
 # Rental API over HTTP
 
-For when the ParalonCloud MCP server is not connected. Base URL `https://paraloncloud.com/api/v1`, header `Authorization: Bearer $PARALON_API_KEY` (a `prlc_` key with the GPU rentals permission).
+For when the ParalonCloud MCP server is not connected. Base URL `https://paraloncloud.com/api/v1`, header `Authorization: Bearer YOUR_API_KEY` (a `prlc_` key with the GPU rentals permission).
 
 ```bash
 # GPUs free now
-curl https://paraloncloud.com/api/v1/gpus -H "Authorization: Bearer $PARALON_API_KEY"
+curl https://paraloncloud.com/api/v1/gpus -H "Authorization: Bearer YOUR_API_KEY"
 
 # Balance
-curl https://paraloncloud.com/api/v1/balance -H "Authorization: Bearer $PARALON_API_KEY"
+curl https://paraloncloud.com/api/v1/balance -H "Authorization: Bearer YOUR_API_KEY"
 
 # Start a rental (async). Idempotency-Key makes a retry return the same rental.
 curl -X POST https://paraloncloud.com/api/v1/rentals \
-  -H "Authorization: Bearer $PARALON_API_KEY" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Idempotency-Key: $(uuidgen)" \
   -H "Content-Type: application/json" \
   -d '{"node_id": "<node_id from /gpus>", "type": "jupyter", "hours": 2}'
 
 # Poll every few seconds until connection_pending is false; then connection.access_url is the Jupyter link
 # (or connection.ssh_command for type "ssh")
-curl https://paraloncloud.com/api/v1/rentals/<rental_id> -H "Authorization: Bearer $PARALON_API_KEY"
+curl https://paraloncloud.com/api/v1/rentals/<rental_id> -H "Authorization: Bearer YOUR_API_KEY"
 
 # Active rentals (?status=all for history)
-curl https://paraloncloud.com/api/v1/rentals -H "Authorization: Bearer $PARALON_API_KEY"
+curl https://paraloncloud.com/api/v1/rentals -H "Authorization: Bearer YOUR_API_KEY"
 
 # SSH: save a public key first (every saved key is installed on an SSH rental), then rent with "type": "ssh"
 curl -X POST https://paraloncloud.com/api/v1/ssh-keys \
-  -H "Authorization: Bearer $PARALON_API_KEY" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
   -d "{\"public_key\": \"$(cat ~/.ssh/id_ed25519.pub)\", \"name\": \"laptop\"}"
-curl https://paraloncloud.com/api/v1/ssh-keys -H "Authorization: Bearer $PARALON_API_KEY"
+curl https://paraloncloud.com/api/v1/ssh-keys -H "Authorization: Bearer YOUR_API_KEY"
 
 # Apps a rental can start with (ComfyUI, Open WebUI with Ollama, Unsloth Studio), then rent a node whose /gpus "templates" has it
-curl -s https://paraloncloud.com/api/v1/templates -H "Authorization: Bearer $PARALON_API_KEY"
+curl -s https://paraloncloud.com/api/v1/templates -H "Authorization: Bearer YOUR_API_KEY"
 curl -s -X POST https://paraloncloud.com/api/v1/rentals \
-  -H "Authorization: Bearer $PARALON_API_KEY" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
   -d '{"node_id": "<node_id>", "template": "comfyui"}'
 # Poll until app.state is "ready"; connection.app_url is its link (with its token)
 
 # Stop it and its billing (safe to repeat)
-curl -X DELETE https://paraloncloud.com/api/v1/rentals/<rental_id> -H "Authorization: Bearer $PARALON_API_KEY"
+curl -X DELETE https://paraloncloud.com/api/v1/rentals/<rental_id> -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
 `POST /rentals` body: `node_id` (required), `type` (`"jupyter"`, the default, or `"ssh"`), `hours` (1 to 720, optional auto-stop), `name` (optional label).

@@ -1,6 +1,6 @@
 # Every pull request and push to main: the plugin's JSON files parse, every
-# skill has a name and a description, and the MCP version the plugin pins is
-# published on npm (skills go out only after the MCP they pin is there).
+# skill has a name and a description, and the hosted MCP server the plugin uses
+# answers at its URL (the plugin goes out only after the server is deployed).
 name: check
 
 on:
@@ -32,8 +32,10 @@ jobs:
             head -20 "$f" | grep -q '^name: ' && head -20 "$f" | grep -q '^description: ' || { echo "missing name or description: $f"; exit 1; }
             echo "ok $f"
           done
-      - name: The pinned MCP version is on npm
+      - name: The hosted MCP server answers (401 without a key)
         run: |
-          v=$(node -p "require('./plugins/paraloncloud/.mcp.json').mcpServers.paraloncloud.args.find(a=>a.startsWith('@paraloncloud/mcp@')).split('@').pop().replace(/^[\^~]/,'')")
-          echo "pinned: $v"
-          npm view "@paraloncloud/mcp@$v" version
+          url=$(node -p "require('./plugins/paraloncloud/.mcp.json').mcpServers.paraloncloud.url")
+          echo "url: $url"
+          code=$(curl -s -o body.json -w '%{http_code}' -X POST "$url" -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}')
+          cat body.json; echo
+          [ "$code" = 401 ] && grep -q '"jsonrpc"' body.json || { echo "want 401 with a JSON-RPC error, got $code"; exit 1; }

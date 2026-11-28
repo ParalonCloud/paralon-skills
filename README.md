@@ -17,7 +17,7 @@ claude plugin install paraloncloud@paraloncloud
 
 Or inside Claude Code: `/plugin marketplace add ParalonCloud/paralon-skills`, then `/plugin install paraloncloud@paraloncloud`.
 
-When you enable the plugin, Claude Code asks for your ParalonCloud API key and keeps it as a secret; the plugin passes it only to the ParalonCloud MCP server (`@paraloncloud/mcp`, pinned to an exact version and started with `npx`), which sends it only to `paraloncloud.com`. Create a key at [paraloncloud.com/console](https://paraloncloud.com/console) (API keys) and give it the permissions you need:
+When you enable the plugin, Claude Code asks for your ParalonCloud API key and keeps it as a secret; the plugin sends it only to the ParalonCloud MCP server that ParalonCloud hosts at `https://paraloncloud.com/mcp`, as an `Authorization` header. Nothing is installed or run on your computer. The server keeps no session and no key: each request carries its key, used only for that request's calls to the ParalonCloud API. The same server is on npm as [`@paraloncloud/mcp`](https://www.npmjs.com/package/@paraloncloud/mcp) if you prefer to run it locally. Create a key at [paraloncloud.com/console](https://paraloncloud.com/console) (API keys) and give it the permissions you need:
 
 - **Inference** to call models (on by default),
 - **GPU rentals** to rent GPUs,
