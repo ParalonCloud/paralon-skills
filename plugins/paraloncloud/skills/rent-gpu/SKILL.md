@@ -71,7 +71,7 @@ When nothing free fits, say so and offer the closest option (a smaller precision
 - `list_templates` gives each app's `slug`, the `version` a rental gets (tested and pinned by ParalonCloud) and its minimums; `min_vram_gb` is per GPU, since the app runs on one card. `list_gpus` already lists in `templates` the apps each node can run: pick from those.
 - The rental is the same (JupyterLab or SSH, same price, billed from the moment the machine answers); the app installs on top. `get_rental` shows `app.state`: `installing`, `starting`, then `ready` with `connection.app_url`. It usually takes a minute or two after the machine answers for ComfyUI, a few minutes for Open WebUI (Ollama is a 1.5 GB download) and for Unsloth Studio (a 4.5 GB install, always Unsloth's latest release, `version: "latest"`).
 - `app_url` carries the app's token: whoever has the link can open it. Give it to the user only.
-- The app starts empty: models are downloaded onto the machine. In ComfyUI, tell the user to press **Download to this GPU** in ComfyUI's top bar after opening a workflow: it fetches every model the workflow names into the right folder on the rented GPU, with progress. ComfyUI's own **Download** buttons in *Missing Models* save the file on the user's computer instead, which does not help: say so if they mention them. Other ways: ComfyUI-Manager's Model Manager, or `wget` / `huggingface-cli` on the machine into `/workspace/ComfyUI/models/<folder>`. Everything is deleted when the rental ends.
+- The app starts empty: models are downloaded onto the machine. In ComfyUI, tell the user to press **Download to this GPU** in ComfyUI's top bar after opening a workflow: it fetches every model the workflow names into the right folder on the rented GPU, with progress. ComfyUI's own **Download** buttons in *Missing Models* save the file on the user's computer instead, which does not help: say so if they mention them. Other ways: ComfyUI-Manager's Model Manager, or fetching the file on the machine itself into `/workspace/ComfyUI/models/<folder>`. Everything is deleted when the rental ends.
 - In Open WebUI there is no login (the link is the key) and no model yet: tell the user to pull one from the model selector, or run `ollama pull <model>` on the machine. Ollama answers on `localhost:11434` there. Thinking models (qwen3, deepseek-r1) write long reasoning before answering and feel slow; for quick chat suggest a non-thinking one such as `gemma3:4b`, `llama3.2:3b` or `qwen2.5:7b`. Chats and models are deleted with the rental.
 - Unsloth Studio asks for a username and password: once ready, `get_rental` has them in `app.login`. Give them to the user with the link, privately. Tell them to export the trained model (LoRA, merged, or GGUF for Ollama) and download it or push it to Hugging Face before stopping: everything is deleted at the end.
 - `app.state` `failed`: the app did not start, the machine still runs and bills. Say so; the log is `/var/log/paralon-app.log` on the machine. Offer to stop it.
@@ -80,11 +80,11 @@ When nothing free fits, say so and offer the closest option (a smaller precision
 
 ## Working on the machine
 
-- JupyterLab or the SSH shell: Python, `nvidia-smi`, root. Install with `pip`, `conda` or `apt`. The working folder is `/workspace`.
+- JupyterLab or the SSH shell: Python, `nvidia-smi`, root; Python packages and system tools are added as on any Ubuntu machine. The working folder is `/workspace`.
 - **No Docker inside the rental** (it is an unprivileged container), and only the chosen access is reachable from outside: JupyterLab or SSH, no other open ports.
 - Disk is the machine's free disk; large models and datasets must fit.
 - Processes keep running if the browser closes. The instance can restart, which stops processes but keeps files: checkpoint long jobs.
-- Upload data through the Jupyter file browser or `scp`/`rsync` over SSH, or download it on the machine (`wget`, `huggingface-cli`, `git clone`). Copy results off before stopping.
+- Upload data through the Jupyter file browser or `scp`/`rsync` over SSH, or fetch it on the machine itself (from Hugging Face, a git repository or a URL). Copy results off before stopping.
 - On a spot rental, `get_rental` shows `reclaim_at` when the owner takes the machine back: save work immediately, the rental stops at that time.
 
 ## Costs and safety
