@@ -17,18 +17,15 @@ claude plugin install paraloncloud@paraloncloud
 
 Or inside Claude Code: `/plugin marketplace add ParalonCloud/paralon-skills`, then `/plugin install paraloncloud@paraloncloud`.
 
-The MCP server reads your key from the `PARALON_API_KEY` environment variable. Create a key at [paraloncloud.com/console](https://paraloncloud.com/console) (API keys) and give it the permissions you need:
+When you enable the plugin, Claude Code asks for your ParalonCloud API key and keeps it as a secret; the plugin passes it only to the ParalonCloud MCP server (`@paraloncloud/mcp`, pinned to an exact version and started with `npx`), which sends it only to `paraloncloud.com`. Create a key at [paraloncloud.com/console](https://paraloncloud.com/console) (API keys) and give it the permissions you need:
 
 - **Inference** to call models (on by default),
 - **GPU rentals** to rent GPUs,
 - **My nodes** to manage the nodes you provide.
 
-```bash
-export PARALON_API_KEY=prlc_your_key_here
-claude
-```
+Use a key only for the agent, with only the permissions it needs. Tools that spend credits (starting a rental) take a price ceiling and ask Claude to confirm with you first; stopping a rental stops billing.
 
-Use a key only for the agent, with only the permissions it needs.
+The skills' own examples (curl, the OpenAI SDK) read the key from `PARALON_API_KEY` in your shell, for code you run yourself.
 
 ## Try it
 

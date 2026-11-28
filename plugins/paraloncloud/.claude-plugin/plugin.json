@@ -1,6 +1,6 @@
 {
   "name": "paraloncloud",
-  "version": "1.3.4",
+  "version": "1.4.0",
   "description": "Rent GPUs by the minute, run the GPU nodes you provide, and call open models on ParalonCloud: three skills and the ParalonCloud MCP server.",
   "author": {
     "name": "ParalonCloud",
@@ -9,5 +9,22 @@
   "homepage": "https://paraloncloud.com/docs/rental-api/mcp",
   "repository": "https://github.com/ParalonCloud/paralon-skills",
   "license": "MIT",
-  "keywords": ["gpu", "gpu-rental", "gpu-provider", "inference", "open-models", "jupyter", "mcp"]
+  "keywords": [
+    "gpu",
+    "gpu-rental",
+    "gpu-provider",
+    "inference",
+    "open-models",
+    "jupyter",
+    "mcp"
+  ],
+  "userConfig": {
+    "PARALON_API_KEY": {
+      "type": "string",
+      "title": "ParalonCloud API key",
+      "description": "A prlc_ key from paraloncloud.com/console (API keys), with the permissions you want Claude to use: GPU rentals, nodes, inference.",
+      "sensitive": true,
+      "required": true
+    }
+  }
 }
