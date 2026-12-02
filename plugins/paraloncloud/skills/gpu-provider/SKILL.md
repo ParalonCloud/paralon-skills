@@ -9,7 +9,7 @@ A **node** is a machine the user rents out through the ParalonCloud agent. Rente
 
 ## Tools
 
-With the ParalonCloud MCP server (`@paraloncloud/mcp`) connected:
+With the ParalonCloud MCP server this plugin connects (`https://paraloncloud.com/mcp`):
 
 | Tool | Use |
 | --- | --- |
