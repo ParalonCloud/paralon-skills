@@ -1,6 +1,6 @@
 ---
 name: llm-inference
-description: "Call open models on ParalonCloud's OpenAI-compatible API from code: chat completions, embeddings, classification, the Responses and Anthropic Messages formats, batch jobs and images, with the OpenAI or Anthropic SDKs, curl, or Claude Code pointed at an open model. Use when the user wants to call or integrate a ParalonCloud model, switch an OpenAI-style app to an open model, or set up keys, models, streaming or batch on ParalonCloud."
+description: "Call open models on ParalonCloud's OpenAI-compatible API from code: chat completions, embeddings, classification, the Responses and Anthropic Messages formats, batch jobs and images, with the OpenAI or Anthropic SDKs, or curl. Use when the user wants to call or integrate a ParalonCloud model, switch an OpenAI-style app to an open model, or set up keys, models, streaming or batch on ParalonCloud."
 ---
 
 # Call open models on ParalonCloud
@@ -27,7 +27,7 @@ Each entry has `id` (the `model` value to send), `type` (`chat`, `embedding`, `c
 | --- | --- |
 | `POST /v1/chat/completions` | Chat, streaming (`"stream": true`), tools, JSON output |
 | `POST /v1/responses` | The OpenAI Responses format |
-| `POST /v1/messages` | The Anthropic Messages format (Anthropic SDK, Claude Code) |
+| `POST /v1/messages` | The Anthropic Messages format (Anthropic SDK) |
 | `POST /v1/embeddings` | Vectors for search and RAG |
 | `POST /v1/classify` | Zero-shot text classification against labels you give |
 | `POST /v1/images/generations` | Images |
@@ -70,21 +70,6 @@ curl https://paraloncloud.com/v1/chat/completions \
 ```
 
 Embeddings take `{"model": "<embedding id>", "input": ["text one", "text two"]}`. Frameworks that accept an OpenAI base URL (LangChain, LlamaIndex, Vercel AI SDK, LiteLLM, n8n) work the same way.
-
-## Claude Code on an open model
-
-Claude Code speaks the Anthropic Messages format, which ParalonCloud answers. Set **all** the model variables to one chat model id from `/v1/models` (Claude Code sends side requests under other model names):
-
-```bash
-export ANTHROPIC_BASE_URL=https://paraloncloud.com
-export ANTHROPIC_AUTH_TOKEN=YOUR_API_KEY
-export ANTHROPIC_MODEL=<chat model id>
-export ANTHROPIC_SMALL_FAST_MODEL=<chat model id>
-export ANTHROPIC_DEFAULT_HAIKU_MODEL=<chat model id>
-export ANTHROPIC_DEFAULT_SONNET_MODEL=<chat model id>
-export ANTHROPIC_DEFAULT_OPUS_MODEL=<chat model id>
-claude
-```
 
 ## Billing and errors
 
