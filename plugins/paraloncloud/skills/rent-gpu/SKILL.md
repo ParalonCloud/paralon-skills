@@ -5,7 +5,7 @@ description: "Rent a cloud GPU on ParalonCloud by the minute and use it through 
 
 # Rent a GPU on ParalonCloud
 
-ParalonCloud rents whole GPU machines by the minute. A rental is a container with the machine's GPUs, reached one of two ways, chosen at start: **JupyterLab** in the browser (notebooks, a terminal, a file browser), or **SSH** (a root shell for commands, scp/rsync, VS Code Remote-SSH). It can also start with an **app** installed and running, with its own link: today **ComfyUI** for image and video generation. It bills per minute from the account's credit balance until it is stopped.
+ParalonCloud rents whole GPU machines by the minute. A rental is a container with the machine's GPUs, reached one of two ways, chosen at start: **JupyterLab** in the browser (notebooks, a terminal, a file browser), or **SSH** (a root shell for commands, file copies and VS Code Remote-SSH). It can also start with an **app** installed and running, with its own link: today **ComfyUI** for image and video generation. It bills per minute from the account's credit balance until it is stopped.
 
 ## Tools
 
@@ -63,8 +63,8 @@ When nothing free fits, say so and offer the closest option (a smaller precision
 
 - Keys: an SSH rental installs every public key saved on the account (`list_ssh_keys`). A key added after the rental started is not on it.
 - To run commands yourself, ask the user for a public key to use, or for permission to create a key pair for this session with their usual SSH tool; save only its public half (the one line of the `.pub` file) with `add_ssh_key`. Never send a private key.
-- Connecting needs `cloudflared` on the computer that holds the private key. If it is missing, send the user to Cloudflare's own install instructions for their system (developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads) rather than installing it yourself. Then run `connection.ssh_command`, adding `-i <private key file>` when the key is not a default one, and `-o StrictHostKeyChecking=accept-new` for a non-interactive first connection.
-- One-off commands: `ssh … root@<host> 'nvidia-smi'`. Files: `scp` and `rsync -e 'ssh -o ProxyCommand="cloudflared access ssh --hostname %h"'`.
+- Connecting goes through Cloudflare, so the computer that holds the private key needs Cloudflare's tunnel client. If it is missing, send the user to Cloudflare's own instructions for their system rather than setting it up yourself. Then use `connection.ssh_command` as given; point it at the private key when that key is not the default one, and accept the host key on the first connection.
+- Copying files works the same way, through the same Cloudflare connection; the rental's docs page explains it.
 - `409 ssh_not_available`: the node cannot take SSH; pick one with `ssh: true`. `400 no_ssh_key`: save a key first.
 
 ## With an app
@@ -73,19 +73,18 @@ When nothing free fits, say so and offer the closest option (a smaller precision
 - The rental is the same (JupyterLab or SSH, same price, billed from the moment the machine answers); the app installs on top. `get_rental` shows `app.state`: `installing`, `starting`, then `ready` with `connection.app_url`. It usually takes a minute or two after the machine answers for ComfyUI, a few minutes for Open WebUI (Ollama is a 1.5 GB download) and for Unsloth Studio (a 4.5 GB install, always Unsloth's latest release, `version: "latest"`).
 - `app_url` carries the app's token: whoever has the link can open it. Give it to the user only.
 - The app starts empty: models are downloaded onto the machine. In ComfyUI, tell the user to press **Download to this GPU** in ComfyUI's top bar after opening a workflow: it fetches every model the workflow names into the right folder on the rented GPU, with progress. ComfyUI's own **Download** buttons in *Missing Models* save the file on the user's computer instead, which does not help: say so if they mention them. Other ways: ComfyUI-Manager's Model Manager, or fetching the file on the machine itself into `/workspace/ComfyUI/models/<folder>`. Everything is deleted when the rental ends.
-- In Open WebUI there is no login (the link is the key) and no model yet: tell the user to pull one from the model selector, or run `ollama pull <model>` on the machine. Ollama answers on `localhost:11434` there. Thinking models (qwen3, deepseek-r1) write long reasoning before answering and feel slow; for quick chat suggest a non-thinking one such as `gemma3:4b`, `llama3.2:3b` or `qwen2.5:7b`. Chats and models are deleted with the rental.
+- In Open WebUI there is no login (the link is the key) and no model yet: tell the user to pull one from the model selector inside Open WebUI. Thinking models (qwen3, deepseek-r1) write long reasoning before answering and feel slow; for quick chat suggest a non-thinking one such as `gemma3:4b`, `llama3.2:3b` or `qwen2.5:7b`. Chats and models are deleted with the rental.
 - Unsloth Studio asks for a username and password: once ready, `get_rental` has them in `app.login`. Give them to the user with the link, privately. Tell them to export the trained model (LoRA, merged, or GGUF for Ollama) and download it or push it to Hugging Face before stopping: everything is deleted at the end.
-- `app.state` `failed`: the app did not start, the machine still runs and bills. Say so; the log is `/var/log/paralon-app.log` on the machine. Offer to stop it.
-- On an SSH rental the app is also reachable without its link: `ssh -L 8188:localhost:8188` (ComfyUI) or `-L 8080:localhost:8080` (Open WebUI; `-L 11434:localhost:11434` for Ollama's API) with the rental's `ssh_command`, then `http://localhost:<port>`.
+- `app.state` `failed`: the app did not start, the machine still runs and bills. Say so, and offer to stop it.
 - Errors: `400 unknown_template` (see `list_templates`), `409 template_not_available` / `template_needs_more_vram` / `template_needs_newer_gpu` / `template_needs_more_disk` (pick a node whose `templates` contains it).
 
 ## Working on the machine
 
-- JupyterLab or the SSH shell: Python, `nvidia-smi`, root; Python packages and system tools are added as on any Ubuntu machine. The working folder is `/workspace`.
+- JupyterLab or the SSH shell: Python, the NVIDIA tools, root access; anything else is added as on any Ubuntu machine. The working folder is `/workspace`.
 - **No Docker inside the rental** (it is an unprivileged container), and only the chosen access is reachable from outside: JupyterLab or SSH, no other open ports.
 - Disk is the machine's free disk; large models and datasets must fit.
 - Processes keep running if the browser closes. The instance can restart, which stops processes but keeps files: checkpoint long jobs.
-- Upload data through the Jupyter file browser or `scp`/`rsync` over SSH, or fetch it on the machine itself (from Hugging Face, a git repository or a URL). Copy results off before stopping.
+- Upload data through the Jupyter file browser or over SSH, or fetch it on the machine itself (from Hugging Face, a git repository or a URL). Copy results off before stopping.
 - On a spot rental, `get_rental` shows `reclaim_at` when the owner takes the machine back: save work immediately, the rental stops at that time.
 
 ## Costs and safety
