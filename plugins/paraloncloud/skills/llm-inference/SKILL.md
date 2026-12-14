@@ -1,6 +1,6 @@
 ---
 name: llm-inference
-description: "Call open models on ParalonCloud's OpenAI-compatible API from code: chat completions, embeddings, classification, the Responses and Anthropic Messages formats, batch jobs and images, with the OpenAI or Anthropic SDKs, or curl. Use when the user wants to call or integrate a ParalonCloud model, switch an OpenAI-style app to an open model, or set up keys, models, streaming or batch on ParalonCloud."
+description: "Call open models on ParalonCloud's OpenAI-compatible API from code: chat completions, embeddings, classification, the Responses and Anthropic Messages formats, batch jobs and images, with the OpenAI or Anthropic SDKs. Use when the user wants to call or integrate a ParalonCloud model, switch an OpenAI-style app to an open model, or set up keys, models, streaming or batch on ParalonCloud."
 ---
 
 # Call open models on ParalonCloud
@@ -13,11 +13,7 @@ ParalonCloud serves open models on independent GPU nodes behind an **OpenAI-comp
 
 ## Pick the model at runtime
 
-The catalog changes as nodes come and go. **Never hard-code a model list from memory**: read it.
-
-```bash
-curl https://paraloncloud.com/v1/models -H "Authorization: Bearer YOUR_API_KEY"
-```
+The catalog changes as nodes come and go. **Never hard-code a model list from memory**: read it from `GET /v1/models` (in the SDKs, `client.models.list()`).
 
 Each entry has `id` (the `model` value to send), `type` (`chat`, `embedding`, `classification`, ...) and `max_context`. Choose by kind first, then size: a smaller chat model is faster and cheaper, a larger one better at hard reasoning and long context. Keep prompt plus reply under `max_context`.
 
@@ -36,7 +32,7 @@ Each entry has `id` (the `model` value to send), `type` (`chat`, `embedding`, `c
 
 ## Code
 
-`YOUR_API_KEY` in the examples below is a placeholder. In code you write for the user, never put the key in the file: read it from the `PARALON_API_KEY` environment variable (or the project's secret store), and tell the user to set it.
+`YOUR_API_KEY` in the examples below is a placeholder. In code you write for the user, never put the key in the file: read it from an environment variable or the project's secret store, and tell the user to set it.
 
 Python, OpenAI SDK:
 
@@ -59,14 +55,6 @@ import OpenAI from "openai";
 const client = new OpenAI({ apiKey: "YOUR_API_KEY", baseURL: "https://paraloncloud.com/v1" });
 const r = await client.chat.completions.create({ model: "<id from /v1/models>", messages: [{ role: "user", content: "Hello" }] });
 console.log(r.choices[0].message.content);
-```
-
-curl:
-
-```bash
-curl https://paraloncloud.com/v1/chat/completions \
-  -H "Authorization: Bearer YOUR_API_KEY" -H "Content-Type: application/json" \
-  -d '{"model": "<id from /v1/models>", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
 Embeddings take `{"model": "<embedding id>", "input": ["text one", "text two"]}`. Frameworks that accept an OpenAI base URL (LangChain, LlamaIndex, Vercel AI SDK, LiteLLM, n8n) work the same way.

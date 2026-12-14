@@ -15,7 +15,7 @@ With the ParalonCloud MCP server this plugin connects (`https://paraloncloud.com
 | --- | --- |
 | `list_my_nodes` | Every node: `state`, GPUs, price (default, min, max, custom, what a renter pays), verification, reputation, the current rental, and `metrics` (per-GPU load %, temperature °C, power W, VRAM; host CPU and memory) |
 | `get_my_node` | One node, same fields |
-| `add_node` | Add a node; returns `docker_command` to run on the machine |
+| `add_node` | Add a node; the answer has the install command for the machine |
 | `get_node_install_command` | The install command of an existing node |
 | `set_node_available` | Off the market (`false`) or back (`true`) |
 | `set_node_price` | Price in USD per hour for the whole node, or `null` for the default |
@@ -47,7 +47,7 @@ The key must have the **My nodes** permission (Console → API keys). A `403 ins
 
 **"Is anything running hot?"** From `metrics.gpus[]`: 80 °C and above is warm, 85 °C and above deserves a look (airflow, fan curve, power limit). `metrics` is `null` when the node sent nothing in the last few minutes.
 
-**"Add a machine."** Confirm a name and the type (`gpu`, `cpu` or `mac`) and OS (`linux` or `windows`), then `add_node`. Give the user `docker_command` to run on that machine, and say it holds the node's secret token: keep it private. The node shows `offline` until the command runs, then goes through the GPU check. Machine requirements: https://paraloncloud.com/docs/hardware-requirements
+**"Add a machine."** Confirm a name and the type (`gpu`, `cpu` or `mac`) and OS (`linux` or `windows`), then `add_node`. Give the user the install command from the answer to run on that machine, and say it holds the node's secret token: keep it private. The node shows `offline` until the command runs, then goes through the GPU check. Machine requirements: https://paraloncloud.com/docs/hardware-requirements
 
 **"Take it off the market" / "I need the machine" / "it got rented elsewhere."** `set_node_available(false)`. A rental already running continues to its end; nothing new starts. Put it back later with `set_node_available(true)`. For a machine listed on several marketplaces, this is how it never gets rented twice.
 
