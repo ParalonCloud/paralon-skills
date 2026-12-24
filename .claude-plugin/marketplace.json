@@ -1,6 +1,6 @@
 {
   "name": "paraloncloud",
-  "description": "ParalonCloud for Claude Code: rent GPUs, run the GPU nodes you provide, and call open models, with skills and the ParalonCloud MCP server.",
+  "description": "ParalonCloud for Claude Code: rent GPUs, render Blender scenes, run the GPU nodes you provide, and call open models, with skills and the ParalonCloud MCP server.",
   "owner": {
     "name": "ParalonCloud",
     "url": "https://paraloncloud.com"
@@ -9,9 +9,9 @@
     {
       "name": "paraloncloud",
       "source": "./plugins/paraloncloud",
-      "description": "Skills for renting GPUs, managing your GPU nodes as a provider, and calling open models on ParalonCloud, plus the ParalonCloud MCP server.",
+      "description": "Skills for renting GPUs, rendering Blender scenes, managing your GPU nodes as a provider, and calling open models on ParalonCloud, plus the ParalonCloud MCP server.",
       "category": "cloud",
-      "tags": ["gpu", "gpu-rental", "inference", "open-models", "mcp"]
+      "tags": ["gpu", "gpu-rental", "blender", "inference", "open-models", "mcp"]
     }
   ]
 }
