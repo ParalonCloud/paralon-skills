@@ -50,7 +50,7 @@ Match the job, then take the cheapest verified node that fits.
 | Run or serve a model (LLM, embeddings, speech) | VRAM for the weights plus working memory. Rough weights size: parameters (billions) × 2 GB at FP16/BF16, × 1 at FP8/INT8, × 0.5 at 4-bit. Add 20 to 30% for context and runtime. FP8 needs `compute_cap` 8.9 or higher |
 | Train or fine-tune | Much more VRAM than inference: full fine-tuning needs about 4× the FP16 weights; LoRA/QLoRA fits on far less. BF16 needs `compute_cap` 8.0 or higher. Several GPUs in one node help |
 | Image or video generation (Stable Diffusion, Flux, video models) | A VRAM threshold set by the model: SDXL runs on 12 GB, Flux needs about 24 GB at full precision, video models often 24 GB or more. Faster GPUs finish sooner. Offer the ComfyUI template |
-| 3D rendering (Blender Cycles and similar) | An NVIDIA GPU with enough memory for the scene; newer GPUs render faster |
+| 3D rendering | To render a finished `.blend`, no rental is needed: use the `render-blender` skill. For other renderers, or work inside Blender: an NVIDIA GPU with enough memory for the scene; newer GPUs render faster |
 | CUDA development, testing, benchmarks | The exact GPU or architecture they target (`compute_cap`), not the biggest one |
 | Data processing, notebooks, research | Enough VRAM for the data; usually the cheapest fitting GPU |
 | Long jobs that can resume | A **spot** node (`spot: true`) is cheaper but its owner can take it back with two minutes' notice: only for work that saves checkpoints and can restart |
