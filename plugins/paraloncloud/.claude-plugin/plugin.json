@@ -1,14 +1,11 @@
 {
   "name": "paraloncloud",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Rent GPUs by the minute, render Blender scenes, run the GPU nodes you provide, and call open models on ParalonCloud: four skills and the ParalonCloud MCP server.",
   "author": {
-    "name": "ParalonCloud",
-    "url": "https://paraloncloud.com"
+    "name": "ParalonCloud"
   },
-  "homepage": "https://paraloncloud.com/docs/rental-api/mcp",
   "privacyPolicyUrl": "https://paraloncloud.com/privacy",
-  "repository": "https://github.com/ParalonCloud/paralon-skills",
   "license": "MIT",
   "keywords": [
     "gpu",

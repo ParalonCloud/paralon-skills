@@ -11,7 +11,7 @@ Every account starts with **free render minutes**. After them a render is paid f
 
 ## Tools
 
-With the ParalonCloud MCP server this plugin connects (`https://paraloncloud.com/mcp`):
+With the ParalonCloud MCP server this plugin connects:
 
 | Tool | Use |
 | --- | --- |
@@ -21,16 +21,16 @@ With the ParalonCloud MCP server this plugin connects (`https://paraloncloud.com
 | `get_render_files` | Links to the MP4 and the frames, valid for an hour. With `group_id`, the MP4 and first frames of every camera |
 | `cancel_render` | Stop a render, or with `group_id` all its cameras; the finished frames are kept |
 
-Without the MCP server, the same calls exist over HTTP: https://paraloncloud.com/docs/render-api
+Without the MCP server, the same calls exist over HTTP: see the page "Render API" in the ParalonCloud docs.
 
-The key must have the **Rendering** permission (Console → API keys). A `403 insufficient_scope` means it does not: tell the user to turn it on at https://paraloncloud.com/console, or, when the app is connected by signing in, to disconnect it and connect again with Rendering ticked.
+The key must have the **Rendering** permission (Console → API keys). A `403 insufficient_scope` means it does not: tell the user to turn it on in the ParalonCloud Console, under API keys, or, when the app is connected by signing in, to disconnect it and connect again with Rendering ticked.
 
 ## How to do it
 
 1. **Know the scene.** Which file, one frame or which range, whether they want an MP4, and from which cameras (see below for several). Settings (engine, samples, resolution) come from the file: change one only when the user asks.
 2. **Check that it is self-contained.** Only the `.blend` is uploaded. Textures must be packed into it (in Blender: File → External Data → Pack Resources, then save), and simulations baked into the file. Ask, or check with Blender if it is installed here. Missing textures render pink.
 3. **Upload it.** `create_render_upload` with the exact size in bytes, then send each part as its answer says. If the upload is cut, call it again with `upload_id` and send only what is missing. The same upload can be rendered again without sending it twice.
-   - If you cannot send files from the user's computer (a chat in the browser), say so and send them to https://paraloncloud.com/render/jobs/new, where they upload and start it. You can follow that render afterwards with `get_render`.
+   - If you cannot send files from the user's computer (a chat in the browser), say so and send them to the New render page on the ParalonCloud site, where they upload and start it. You can follow that render afterwards with `get_render`.
 4. **Decide how it is paid, before starting.** Look at `account` in the upload's answer.
    - Enough free minutes, or the user wants to pay nothing: `use_credits: false`. It can never cost money. An animation that runs out of minutes ends early, with the finished frames kept.
    - Otherwise `use_credits: true`, **only after the user said yes** to paying from their credits. Tell them the price per hour (`price_per_4090_hour`), their minutes and credits, and that there is no spending limit per render other than the balance.
@@ -60,7 +60,7 @@ Never start a render with `use_credits: true` without the user's yes for that re
 | --- | --- |
 | `frame_end` before `frame_end_asked` | The minutes or credits ended first. If `can_continue` is true, the user can continue from the render's page, or you start a new render of the missing frames |
 | `402 free_minutes_used` | No minutes left with `use_credits: false`. Nothing started. Offer credits, and wait for a yes |
-| `402 credits_used` | No minutes and no credits: https://paraloncloud.com/add-credits |
+| `402 credits_used` | No minutes and no credits: the user adds credits on the Add Credits page of the site |
 | `409 upload_incomplete` | Parts are missing: `create_render_upload` with the `upload_id` lists them |
 | `404 upload_not_found` | The scene is no longer kept (a day after its last render): upload it again |
 | `429 max_concurrent_jobs` | 5 renders are waiting or running already |
@@ -69,4 +69,4 @@ Never start a render with `use_credits: true` without the user's yes for that re
 
 EEVEE and Cycles both work. An animation needs `frame_start` and `frame_end`; `EXR` frames have no MP4.
 
-Docs: https://paraloncloud.com/docs/render and https://paraloncloud.com/docs/render-api
+Docs: the pages "Render with Blender" and "Render API" in the ParalonCloud docs.

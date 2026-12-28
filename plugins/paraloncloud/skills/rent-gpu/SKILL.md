@@ -9,7 +9,7 @@ ParalonCloud rents whole GPU machines by the minute. A rental is a container wit
 
 ## Tools
 
-With the ParalonCloud MCP server this plugin connects (`https://paraloncloud.com/mcp`), use its tools:
+With the ParalonCloud MCP server this plugin connects, use its tools:
 
 | Tool | Use |
 | --- | --- |
@@ -23,9 +23,9 @@ With the ParalonCloud MCP server this plugin connects (`https://paraloncloud.com
 | `destroy_rental` | Stop a rental and its billing; safe to call twice |
 | `list_ssh_keys` / `add_ssh_key` / `delete_ssh_key` | The SSH public keys an SSH rental installs (all of them) |
 
-Without the MCP server, the same calls exist over HTTP at `https://paraloncloud.com/api/v1` (`GET /gpus`, `GET /templates`, `GET /balance`, `POST /rentals`, `GET /rentals/{id}`, `GET /rentals`, `PATCH /rentals/{id}`, `DELETE /rentals/{id}`, `GET/POST/DELETE /ssh-keys`) with `Authorization: Bearer <key>`. See `reference.md` in this folder.
+Without the MCP server, the same calls exist over HTTP in the Rental API, whose address is in the ParalonCloud docs (`GET /gpus`, `GET /templates`, `GET /balance`, `POST /rentals`, `GET /rentals/{id}`, `GET /rentals`, `PATCH /rentals/{id}`, `DELETE /rentals/{id}`, `GET/POST/DELETE /ssh-keys`) with `Authorization: Bearer <key>`. See `reference.md` in this folder.
 
-The key must have the **GPU rentals** permission (Console → API keys). A `403 insufficient_scope` means it does not: tell the user to turn it on at https://paraloncloud.com/console.
+The key must have the **GPU rentals** permission (Console → API keys). A `403 insufficient_scope` means it does not: tell the user to turn it on in the ParalonCloud Console, under API keys.
 
 ## How to do it
 
@@ -93,6 +93,6 @@ When nothing free fits, say so and offer the closest option (a smaller precision
 - `create_rental` sends an idempotency key, so a retried call never starts a second GPU.
 - With `max_price_per_hour`, a rental never starts above the price the user agreed to: a higher price is refused with `409 price_changed` and the new price.
 - The key's "at most N rentals at once" limit caps how many it can hold.
-- Errors: `402 insufficient_credits` (top up at https://paraloncloud.com/add-credits), `409 node_rented` / `node_offline` / `node_not_ready` (pick another node from a fresh `list_gpus`), `409 rental_limit_reached` (the key's cap; stop one or raise the cap in the Console).
+- Errors: `402 insufficient_credits` (the user tops up on the Add Credits page of the site), `409 node_rented` / `node_offline` / `node_not_ready` (pick another node from a fresh `list_gpus`), `409 rental_limit_reached` (the key's cap; stop one or raise the cap in the Console).
 
-Docs: https://paraloncloud.com/docs/rental-api and https://paraloncloud.com/docs/rent-a-gpu
+Docs: the pages "Rental API" and "Rent a GPU" in the ParalonCloud docs.

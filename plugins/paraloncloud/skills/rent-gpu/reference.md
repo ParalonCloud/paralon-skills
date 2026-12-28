@@ -1,6 +1,6 @@
 # Rental API over HTTP
 
-For when the ParalonCloud MCP server is not connected. Base URL `https://paraloncloud.com/api/v1`, header `Authorization: Bearer YOUR_API_KEY` (a `prlc_` key with the GPU rentals permission). Bodies are JSON (`Content-Type: application/json`).
+For when the ParalonCloud MCP server is not connected. The base URL is on the page "Rental API" of the ParalonCloud docs; header `Authorization: Bearer YOUR_API_KEY` (a `prlc_` key with the GPU rentals permission). Bodies are JSON (`Content-Type: application/json`).
 
 | Call | What it does |
 | --- | --- |
@@ -26,4 +26,4 @@ For when the ParalonCloud MCP server is not connected. Base URL `https://paralon
 
 Errors: `401 invalid_api_key`, `402 insufficient_credits`, `403 insufficient_scope` / `fixed_length` (a free trial rental keeps its length), `404 rental_not_found` / `node_not_found`, `409 node_rented` / `node_offline` / `node_not_ready` / `rental_limit_reached` / `ssh_not_available` / `price_changed` / `rental_not_running`, `400 no_ssh_key` / `invalid_key` / `invalid_request`, `429 rate_limit_exceeded`.
 
-Full docs: https://paraloncloud.com/docs/rental-api
+Full docs: the page "Rental API" in the ParalonCloud docs.
