@@ -9,7 +9,7 @@ A **node** is a machine the user rents out through the ParalonCloud agent. Rente
 
 ## Tools
 
-With the ParalonCloud MCP server this plugin connects (`https://paraloncloud.com/mcp`):
+With the ParalonCloud MCP server this plugin connects:
 
 | Tool | Use |
 | --- | --- |
@@ -26,9 +26,9 @@ With the ParalonCloud MCP server this plugin connects (`https://paraloncloud.com
 | `get_earnings` | Earnings by UTC day (rentals per node, inference per account) and the withdrawable balance |
 | `list_gpus` | What renters can rent right now, with prices: use it to compare the market |
 
-Without the MCP server, the same calls exist over HTTP at `https://paraloncloud.com/api/v1` (`GET/POST /nodes`, `GET/PATCH /nodes/{id}`, `GET /nodes/{id}/command`, `GET/PUT /nodes/{id}/access`, `POST /nodes/{id}/reclaim`, `GET /earnings`). See `reference.md` in this folder.
+Without the MCP server, the same calls exist over HTTP in the Provider API, whose address is in the ParalonCloud docs (`GET/POST /nodes`, `GET/PATCH /nodes/{id}`, `GET /nodes/{id}/command`, `GET/PUT /nodes/{id}/access`, `POST /nodes/{id}/reclaim`, `GET /earnings`). See `reference.md` in this folder.
 
-The key must have the **My nodes** permission (Console → API keys). A `403 insufficient_scope` means it does not: tell the user to turn it on at https://paraloncloud.com/console. Payouts are not available through the API: requesting one or changing where it goes is done on the site.
+The key must have the **My nodes** permission (Console → API keys). A `403 insufficient_scope` means it does not: tell the user to turn it on in the ParalonCloud Console, under API keys. Payouts are not available through the API: requesting one or changing where it goes is done on the site.
 
 ## Node states
 
@@ -47,7 +47,7 @@ The key must have the **My nodes** permission (Console → API keys). A `403 ins
 
 **"Is anything running hot?"** From `metrics.gpus[]`: 80 °C and above is warm, 85 °C and above deserves a look (airflow, fan curve, power limit). `metrics` is `null` when the node sent nothing in the last few minutes.
 
-**"Add a machine."** Confirm a name and the type (`gpu`, `cpu` or `mac`) and OS (`linux` or `windows`), then `add_node`. Give the user the install command from the answer to run on that machine, and say it holds the node's secret token: keep it private. The node shows `offline` until the command runs, then goes through the GPU check. Machine requirements: https://paraloncloud.com/docs/hardware-requirements
+**"Add a machine."** Confirm a name and the type (`gpu`, `cpu` or `mac`) and OS (`linux` or `windows`), then `add_node`. Give the user the install command from the answer to run on that machine, and say it holds the node's secret token: keep it private. The node shows `offline` until the command runs, then goes through the GPU check. Machine requirements: the page "Hardware requirements" in the ParalonCloud docs.
 
 **"Take it off the market" / "I need the machine" / "it got rented elsewhere."** `set_node_available(false)`. A rental already running continues to its end; nothing new starts. Put it back later with `set_node_available(true)`. For a machine listed on several marketplaces, this is how it never gets rented twice.
 
@@ -63,6 +63,6 @@ The key must have the **My nodes** permission (Console → API keys). A `403 ins
 
 - Confirm before any change: price, availability, spot, name, who can rent it, adding a node, and always before a reclaim.
 - Never change a rented node in a way that affects the renter without a clear instruction.
-- Deleting a node and payouts are on the site only: https://paraloncloud.com/dashboard/nodes and https://paraloncloud.com/earnings
+- Deleting a node and payouts are on the site only, on the My nodes and Earnings pages of the dashboard.
 
-Docs: https://paraloncloud.com/docs/provider-api
+Docs: the page "Provider API" in the ParalonCloud docs.

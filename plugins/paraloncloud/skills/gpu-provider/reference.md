@@ -1,6 +1,6 @@
 # Provider API over HTTP
 
-For when the ParalonCloud MCP server is not connected. Base URL `https://paraloncloud.com/api/v1`, header `Authorization: Bearer YOUR_API_KEY` (a `prlc_` key with the My nodes permission). Bodies are JSON.
+For when the ParalonCloud MCP server is not connected. The base URL is on the page "Provider API" of the ParalonCloud docs; header `Authorization: Bearer YOUR_API_KEY` (a `prlc_` key with the My nodes permission). Bodies are JSON.
 
 | Call | What it does |
 | --- | --- |
@@ -22,4 +22,4 @@ Access answer: `node_id`, `private` (true when the list is not empty), `entries[
 
 Errors: `400 invalid_request` (bad field, price outside min to max), `400 invalid_entry` (an access entry that is not an email, a domain or an existing organization; the list is left as it was), `401 invalid_api_key`, `403 insufficient_scope`, `404 node_not_found`, `409 conflict` (spot change while rented, reclaim on a node that is not spot), `429 rate_limit_exceeded` (also: at most 20 new nodes an hour per key).
 
-Full docs: https://paraloncloud.com/docs/provider-api
+Full docs: the page "Provider API" in the ParalonCloud docs.

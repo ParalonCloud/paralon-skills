@@ -7,8 +7,8 @@ description: "Call open models on ParalonCloud's OpenAI-compatible API from code
 
 ParalonCloud serves open models on independent GPU nodes behind an **OpenAI-compatible API**. Existing OpenAI code works by changing the base URL and the key.
 
-- Base URL: `https://paraloncloud.com/v1`
-- Auth: `Authorization: Bearer prlc_...` (create a key at https://paraloncloud.com/console, API keys)
+- Base URL: shown in the ParalonCloud Console and on the page "Inference API" in the docs. Ask the user for it if you cannot read either, and do not guess it
+- Auth: `Authorization: Bearer prlc_...` (the user creates a key in the Console, under API keys)
 - The key needs the **Inference** permission (on by default). `403 insufficient_scope` means it was turned off for that key.
 
 ## Pick the model at runtime
@@ -32,37 +32,16 @@ Each entry has `id` (the `model` value to send), `type` (`chat`, `embedding`, `c
 
 ## Code
 
-`YOUR_API_KEY` in the examples below is a placeholder. In code you write for the user, never put the key in the file: read it from an environment variable or the project's secret store, and tell the user to set it.
+In code you write for the user, never put the key in the file: read it from an environment variable or the project's secret store, and tell the user to set it.
 
-Python, OpenAI SDK:
-
-```python
-from openai import OpenAI
-
-client = OpenAI(api_key="YOUR_API_KEY", base_url="https://paraloncloud.com/v1")
-chat_models = [m.id for m in client.models.list().data if getattr(m, "type", "chat") == "chat"]
-reply = client.chat.completions.create(
-    model=chat_models[0],  # or pick by size and max_context
-    messages=[{"role": "user", "content": "Summarize this in one line: ..."}],
-)
-print(reply.choices[0].message.content)
-```
-
-Node.js, OpenAI SDK:
-
-```js
-import OpenAI from "openai";
-const client = new OpenAI({ apiKey: "YOUR_API_KEY", baseURL: "https://paraloncloud.com/v1" });
-const r = await client.chat.completions.create({ model: "<id from /v1/models>", messages: [{ role: "user", content: "Hello" }] });
-console.log(r.choices[0].message.content);
-```
+With the OpenAI SDK (Python or Node.js), create the client with the key and the ParalonCloud base URL, list the models, take the `id` of one whose `type` is `chat`, and call chat completions with it as with OpenAI. The reply is in the first choice's message. Complete examples in Python, Node.js and over HTTP are in the Console, under **Get code**, and on the page "Inference API" in the docs.
 
 Embeddings take `{"model": "<embedding id>", "input": ["text one", "text two"]}`. Frameworks that accept an OpenAI base URL (LangChain, LlamaIndex, Vercel AI SDK, LiteLLM, n8n) work the same way.
 
 ## Billing and errors
 
-- A free key has a one-time token trial, unlocked in the Console; after that a premium key pays per token from prepaid credits. Prices: https://paraloncloud.com/pricing
-- `401` wrong or revoked key; `402` trial used up or no credits (top up at https://paraloncloud.com/add-credits); `403 insufficient_scope` key without Inference; `404` model id not in `/v1/models` right now; `429` rate limit (retry with backoff).
+- A free key has a one-time token trial, unlocked in the Console; after that a premium key pays per token from prepaid credits. Prices are on the site's Pricing page.
+- `401` wrong or revoked key; `402` trial used up or no credits (the user tops up on the Add Credits page); `403 insufficient_scope` key without Inference; `404` model id not in `/v1/models` right now; `429` rate limit (retry with backoff).
 - Keep keys in environment variables, never in client-side code or commits.
 
-Docs: https://paraloncloud.com/docs/inference-api
+Docs: the page "Inference API" in the ParalonCloud docs.
