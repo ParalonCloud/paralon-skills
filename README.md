@@ -5,7 +5,7 @@ A Claude Code plugin for [ParalonCloud](https://paraloncloud.com): four skills t
 | Skill | What the agent learns |
 | --- | --- |
 | `rent-gpu` | Rent a GPU by the minute for any job (training, running models, image or video generation, rendering, CUDA work, data processing): pick a GPU that fits, confirm the cost, start it, hand over the JupyterLab link, stop it when done |
-| `render-blender` | Render a `.blend` on ParalonCloud's GPUs: check the scene is packed, upload it, render a frame or an animation, follow it, bring back the frames and the MP4; free minutes first, credits only after your yes |
+| `render-blender` | Render a `.blend` on ParalonCloud's GPUs: check the scene is packed, upload it, render a frame or an animation, from one camera or up to 20 at once, follow it, bring back the frames and the MP4; free minutes first, credits only after your yes |
 | `gpu-provider` | Run the GPU machines you rent out: node states and health (load, temperature), add a node, take it off the market and back, price against the market, earnings |
 | `llm-inference` | Call open models through the OpenAI-compatible API: chat, embeddings, classification, Responses, Anthropic Messages, batch, images |
 
@@ -34,6 +34,8 @@ The skills' code examples (the OpenAI and Anthropic SDKs) show `YOUR_API_KEY` wh
 > "I want to fine-tune an 8B model with LoRA for about three hours. What GPU do I need and what will it cost? Start it if it's under $5."
 
 > "Render frames 1 to 250 of lighthouse.blend and give me the MP4, on my free minutes."
+
+> "Render frame 1 of house.blend from the cameras Front, Side and Top."
 
 > "How are my nodes doing? Is any GPU running hot? Am I priced right for my 4090?"
 

@@ -1,6 +1,6 @@
 ---
 name: render-blender
-description: "Render a Blender scene on ParalonCloud's GPUs: upload a .blend, render one frame or an animation (with an MP4), follow it, and download the frames. Confirms before a render that may spend credits. Use when the user wants to render a .blend file or a Blender animation in the cloud, speed up a slow Blender render, make variants of a scene, or asks about a render they started on ParalonCloud."
+description: "Render a Blender scene on ParalonCloud's GPUs: upload a .blend, render one frame or an animation (with an MP4), from one camera or several at once, follow it, and download the frames. Confirms before a render that may spend credits. Use when the user wants to render a .blend file or a Blender animation in the cloud, speed up a slow Blender render, render several cameras or make variants of a scene, or asks about a render they started on ParalonCloud."
 ---
 
 # Render Blender scenes on ParalonCloud
@@ -16,10 +16,10 @@ With the ParalonCloud MCP server this plugin connects (`https://paraloncloud.com
 | Tool | Use |
 | --- | --- |
 | `create_render_upload` | Open an upload (`file_name`, `file_size` in bytes): where to send the file, plus `account` (free minutes left, credits, price) and the Blender versions. With `upload_id`, the parts still missing |
-| `create_render` | Start a render of an `upload_id`: `frame`, or `frame_start` and `frame_end`; `video`; `use_credits`. **May spend credits** |
-| `get_render` | Progress and result; it waits up to 24 seconds itself. Without `render_id`, the newest renders |
-| `get_render_files` | Links to the MP4 and the frames, valid for an hour |
-| `cancel_render` | Stop a render; the finished frames are kept |
+| `create_render` | Start a render of an `upload_id`: `frame`, or `frame_start` and `frame_end`; `video`; `camera`, or `shots` for several cameras; `use_credits`. **May spend credits** |
+| `get_render` | Progress and result; it waits up to 24 seconds itself. With `group_id`, a render of several cameras. Without either, the newest renders |
+| `get_render_files` | Links to the MP4 and the frames, valid for an hour. With `group_id`, the MP4 and first frames of every camera |
+| `cancel_render` | Stop a render, or with `group_id` all its cameras; the finished frames are kept |
 
 Without the MCP server, the same calls exist over HTTP: https://paraloncloud.com/docs/render-api
 
@@ -27,7 +27,7 @@ The key must have the **Rendering** permission (Console → API keys). A `403 in
 
 ## How to do it
 
-1. **Know the scene.** Which file, one frame or which range, and whether they want an MP4. Settings (engine, samples, resolution) come from the file: change one only when the user asks.
+1. **Know the scene.** Which file, one frame or which range, whether they want an MP4, and from which cameras (see below for several). Settings (engine, samples, resolution) come from the file: change one only when the user asks.
 2. **Check that it is self-contained.** Only the `.blend` is uploaded. Textures must be packed into it (in Blender: File → External Data → Pack Resources, then save), and simulations baked into the file. Ask, or check with Blender if it is installed here. Missing textures render pink.
 3. **Upload it.** `create_render_upload` with the exact size in bytes, then send each part as its answer says. If the upload is cut, call it again with `upload_id` and send only what is missing. The same upload can be rendered again without sending it twice.
    - If you cannot send files from the user's computer (a chat in the browser), say so and send them to https://paraloncloud.com/render/jobs/new, where they upload and start it. You can follow that render afterwards with `get_render`.
@@ -39,6 +39,18 @@ The key must have the **Rendering** permission (Console → API keys). A `403 in
 7. **Follow it** with `get_render`. For a long render, report now and then rather than at every call, or give the page and check when asked.
 8. **Bring the files.** `get_render_files`, then download to where the user wants them. For an animation the MP4 (`video`) is one file; fetch hundreds of frames page by page (`next_after`) only when the user wants the frames. Files are kept for 7 days.
 9. **Say what it used**: frames, free minutes, and credits if any.
+
+## Several cameras of one scene
+
+Upload the file once and send one `create_render` with `shots`, a list with an entry per camera, up to 20. Do not start one render per camera: a group counts as one render toward the limit of 5, and is followed and stopped as one.
+
+- **Names are exact**, capitals and spaces included, as in Blender's Outliner. If Blender is installed here, read them from the file; otherwise ask the user. Do not guess: a wrong name fails that camera, while the others render.
+- **Shared settings go beside `shots`**, and an entry has only what differs. For example `samples: 128` for all, with `{"camera": "Front", "frame_start": 1, "frame_end": 120, "video": "with_frames"}` and `{"camera": "Side", "frame": 1}`.
+- **A scene with more than one camera**: without `camera` or `shots`, the file's own active camera renders, or the ones on its timeline markers. Ask which ones the user wants when it is not clear.
+- **The estimate is for all the cameras**: frames times cameras. The price is the same as rendering them one by one, and the user's yes covers the whole group, so say how many cameras and frames it has.
+- **On free minutes they render one after another**, on credits at the same time.
+- **The answer has a `group_id`** and one render per camera. Follow it with `get_render` and that `group_id`. `partial` means some frames are missing; each camera's `error` says why.
+- **Files**: `get_render_files` with the `group_id` gives every camera's MP4 and first frames. For the rest of one camera's frames use its `render_id`. Save an animation's cameras in a folder each.
 
 Never start a render with `use_credits: true` without the user's yes for that render. One yes covers one render, not the next.
 
@@ -52,6 +64,7 @@ Never start a render with `use_credits: true` without the user's yes for that re
 | `409 upload_incomplete` | Parts are missing: `create_render_upload` with the `upload_id` lists them |
 | `404 upload_not_found` | The scene is no longer kept (a day after its last render): upload it again |
 | `429 max_concurrent_jobs` | 5 renders are waiting or running already |
+| A camera of a group `failed` with a name in `error` | The file has no camera with that name. Check the name and render that camera alone |
 | `status: failed` | `error` says why and what to change. Do not start it again unchanged |
 
 EEVEE and Cycles both work. An animation needs `frame_start` and `frame_end`; `EXR` frames have no MP4.
