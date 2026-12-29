@@ -26,7 +26,7 @@ With the ParalonCloud MCP server this plugin connects:
 | `get_earnings` | Earnings by UTC day (rentals per node, inference per account) and the withdrawable balance |
 | `list_gpus` | What renters can rent right now, with prices: use it to compare the market |
 
-Without the MCP server, the same calls exist over HTTP in the Provider API, whose address is in the ParalonCloud docs (`GET/POST /nodes`, `GET/PATCH /nodes/{id}`, `GET /nodes/{id}/command`, `GET/PUT /nodes/{id}/access`, `POST /nodes/{id}/reclaim`, `GET /earnings`). See `reference.md` in this folder.
+Without the MCP server, the same calls exist over HTTP in the Provider API, whose address is in the ParalonCloud docs (`GET/POST /nodes`, `GET/PATCH /nodes/{id}`, `GET /nodes/{id}/command`, `GET/PUT /nodes/{id}/access`, `POST /nodes/{id}/reclaim`, `GET /earnings`). The reference file in this folder lists them.
 
 The key must have the **My nodes** permission (Console → API keys). A `403 insufficient_scope` means it does not: tell the user to turn it on in the ParalonCloud Console, under API keys. Payouts are not available through the API: requesting one or changing where it goes is done on the site.
 

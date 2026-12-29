@@ -23,7 +23,7 @@ With the ParalonCloud MCP server this plugin connects, use its tools:
 | `destroy_rental` | Stop a rental and its billing; safe to call twice |
 | `list_ssh_keys` / `add_ssh_key` / `delete_ssh_key` | The SSH public keys an SSH rental accepts (all of them) |
 
-Without the MCP server, the same calls exist over HTTP in the Rental API, whose address is in the ParalonCloud docs (`GET /gpus`, `GET /templates`, `GET /balance`, `POST /rentals`, `GET /rentals/{id}`, `GET /rentals`, `PATCH /rentals/{id}`, `DELETE /rentals/{id}`, `GET/POST/DELETE /ssh-keys`) with `Authorization: Bearer <key>`. See `reference.md` in this folder.
+Without the MCP server, the same calls exist over HTTP in the Rental API, whose address is in the ParalonCloud docs (`GET /gpus`, `GET /templates`, `GET /balance`, `POST /rentals`, `GET /rentals/{id}`, `GET /rentals`, `PATCH /rentals/{id}`, `DELETE /rentals/{id}`, `GET/POST/DELETE /ssh-keys`) with `Authorization: Bearer <key>`. The reference file in this folder lists them.
 
 The key must have the **GPU rentals** permission (Console → API keys). A `403 insufficient_scope` means it does not: tell the user to turn it on in the ParalonCloud Console, under API keys.
 
