@@ -5,7 +5,7 @@ A Claude Code plugin for [ParalonCloud](https://paraloncloud.com): four skills t
 | Skill | What the agent learns |
 | --- | --- |
 | `rent-gpu` | Rent a GPU by the minute for any job (training, running models, image or video generation, rendering, CUDA work, data processing): pick a GPU that fits, confirm the cost, start it, hand over the JupyterLab link, stop it when done |
-| `render-blender` | Render a `.blend` on ParalonCloud's GPUs: check the scene is packed, upload it, render a frame or an animation, from one camera or up to 20 at once, follow it, bring back the frames and the MP4; free minutes first, credits only after your yes |
+| `render-blender` | Render a `.blend` on ParalonCloud's GPUs: check the scene is packed, upload it, render a frame or an animation, from one camera or up to 20 at once, test 6 frames first to see what the rest costs, follow it, bring back the frames and the MP4; free minutes first, credits only after your yes |
 | `gpu-provider` | Run the GPU machines you rent out: node states and health (load, temperature), add a node, take it off the market and back, price against the market, earnings |
 | `llm-inference` | Call open models through the OpenAI-compatible API: chat, embeddings, classification, Responses, Anthropic Messages, batch, images |
 
