@@ -16,10 +16,10 @@ With the ParalonCloud MCP server this plugin connects:
 | Tool | Use |
 | --- | --- |
 | `create_render_upload` | Open an upload (`file_name`, `file_size` in bytes): where to send the file, plus `account` (free minutes left, credits, price) and the Blender versions. With `upload_id`, the parts still missing |
-| `create_render` | Start a render of an `upload_id`: `frame`, or `frame_start` and `frame_end`; `video`; `camera`, or `shots` for several cameras; `test` for a few frames first; `use_credits`. **May spend credits** |
+| `create_render` | Start a render of an `upload_id`: `frame`, or `frame_start` and `frame_end`; `video`; `camera`, or `shots` for several cameras; `test` for a few frames first; `use_credits`; `max_credits`, the most it may take from them in dollars. **May spend credits** |
 | `get_render` | Progress and result; it waits up to 24 seconds itself. With `group_id`, a render of several cameras. Without either, the newest renders |
 | `get_render_files` | Links to the MP4 and the frames, valid for an hour. With `group_id`, the MP4 and first frames of every camera |
-| `continue_render` | Render the frames that are missing, in the same render: the rest after a test, or where it stopped. `use_credits`. **May spend credits** |
+| `continue_render` | Render the frames that are missing, in the same render: the rest after a test, or where it stopped. `use_credits`, `max_credits`. **May spend credits** |
 | `cancel_render` | Stop a render, or with `group_id` all its cameras; the finished frames are kept |
 
 Without the MCP server, the same calls exist over HTTP: see the page "Render API" in the ParalonCloud docs.
@@ -34,7 +34,7 @@ The key must have the **Rendering** permission (Console → API keys). A `403 in
    - If you cannot send files from the user's computer (a chat in the browser), say so and send them to the New render page on the ParalonCloud site, where they upload and start it. You can follow that render afterwards with `get_render`.
 4. **Decide how it is paid, before starting.** Look at `account` in the upload's answer.
    - Enough free minutes, or the user wants to pay nothing: `use_credits: false`. It can never cost money. An animation that runs out of minutes ends early, with the finished frames kept.
-   - Otherwise `use_credits: true`, **only after the user said yes** to paying from their credits. Tell them the price per hour (`price_per_4090_hour`), their minutes and credits, and that there is no spending limit per render other than the balance.
+   - Otherwise `use_credits: true`, **only after the user said yes** to paying from their credits. Tell them the price per hour (`price_per_4090_hour`), their minutes and credits, and agree on the most this render may cost. Send that as `max_credits`; without it the only limit is the balance.
 5. **For an animation of 10 frames or more, test first.** Send the whole range with `test: true`: it renders 6 frames across it at final quality and stops. Details are below. Skip it when the user wants the whole animation at once, or has rendered this scene already.
 6. **Start it** with `create_render` and give the user its `url`, the page with live progress.
 7. **Follow it** with `get_render`. For a long render, report now and then rather than at every call, or give the page and check when asked.
@@ -47,6 +47,7 @@ The key must have the **Rendering** permission (Console → API keys). A `403 in
 - **Show the user** the test frames (`get_render_files`), the estimate, and `missing_files` if there are any. If the free minutes left cover `minutes_high`, say that instead of the price.
 - **Render the rest** with `continue_render` once the user has seen them and agrees. It is the same render: the test frames are kept, not paid again, and the MP4 is made at the end. It is possible for 7 days.
 - **The yes for the test is not the yes for the rest.** With `use_credits: true`, ask again with the estimate.
+- **`max_credits` is the total for the whole render**, the test included, not the amount to add. To continue, send `credits_used` plus what the user agreed to for the rest.
 - **If something looks wrong**, do not continue. The user fixes the scene, and it is uploaded again as a new render.
 - **With `shots`**, every animation of 10 frames or more is tested, and the group's `rest` is for all of them. Continue with the `group_id`.
 
@@ -68,9 +69,11 @@ Never start or continue a render with `use_credits: true` without the user's yes
 
 | What you see | What it means |
 | --- | --- |
-| `frame_end` before `frame_end_asked` | The minutes or credits ended first. If `can_continue` is true, `continue_render` renders the missing ones; with credits, only after a yes |
+| `frame_end` before `frame_end_asked` | The minutes, the credits or `max_credits` ended first. If `can_continue` is true, `continue_render` renders the missing ones; with credits, only after a yes |
 | `402 free_minutes_used` | No minutes left with `use_credits: false`. Nothing started. Offer credits, and wait for a yes |
 | `402 credits_used` | No minutes and no credits: the user adds credits on the Add Credits page of the site |
+| `402 max_credits_reached` | Too little of the render's `max_credits` is left to continue. Ask the user before sending a higher one |
+| `cancelled`, the error names `max_credits` | A frame cost more than what was left, and was not charged. With `can_continue`, continue with a higher `max_credits`; without it, start the render again with a higher one. Only after a yes |
 | `409 upload_incomplete` | Parts are missing: `create_render_upload` with the `upload_id` lists them |
 | `404 upload_not_found` | The scene is no longer kept (a day after its last render): upload it again |
 | `429 max_concurrent_jobs` | 5 renders are waiting or running already |
