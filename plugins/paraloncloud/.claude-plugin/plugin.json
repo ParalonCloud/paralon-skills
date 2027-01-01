@@ -1,6 +1,6 @@
 {
   "name": "paraloncloud",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Rent GPUs by the minute, render Blender scenes, run the GPU nodes you provide, and call open models on ParalonCloud: four skills and the ParalonCloud MCP server.",
   "author": {
     "name": "ParalonCloud",
